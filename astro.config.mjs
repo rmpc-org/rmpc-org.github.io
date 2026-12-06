@@ -50,6 +50,10 @@ export default defineConfig({
                 starlightVersions({
                     versions: [
                         {
+                            slug: "0.12.0",
+                            label: "v0.12.0",
+                        },
+                        {
                             slug: "0.11.0",
                             label: "v0.11.0",
                         },

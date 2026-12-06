@@ -1,0 +1,28 @@
+---
+title: Stickers
+description: Overview of what stickers are used by rmpc
+sidebar:
+  order: 35
+slug: 0.12.0/configuration/stickers
+---
+
+Rmpc uses MPD's stickers for some of its functionality like rating, liked status and might use more
+in the future.
+
+These stickers are simple key-value pairs attached to songs and can be used to store arbitrary data.
+You must have [sticker\_file](https://mpd.readthedocs.io/en/latest/mpd.conf.5.html#optional-parameters)
+set in your MPD's configuration to use this functionality.
+
+You can display these stickers using the `Sticker("<name>")` property.
+
+These stickers aim to be compatible with the growing spec at
+[mpd-stickers](https://github.com/jcorporation/mpd-stickers).
+
+## Stickers used by rmpc
+
+| Name         | Description                                                                                                                                                                                                                                                                                                                        |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rating`     | Used to store ratings. Has to be a valid positive integer in the 0-10 range. Numbers outside this range are permitted too if configured to do so but might not work in other MPD clients/rmpc functionality.                                                                                                                       |
+| `like`       | Used to store like status. Possible values are `0`, `1` and `2` meaning "disliked", "neutral" and "liked" respectively                                                                                                                                                                                                             |
+| `playCount`  | How many times a song was played. Requires [configuration](/0.12.0/guides/on_song_change/#track-song-play-count).                                                                                                                                                                                                                         |
+| `lastPlayed` | Unix timestamp (seconds) of the last time the song was played. Can be read by the [Sticker](/0.12.0/configuration/panes#sticker) pane (e.g. a "recently played" view). Must be written by an external tool such as an [rmpcd plugin](https://github.com/rmpc-org/rmpcd-lastplayed) or an [`on_song_change`](/0.12.0/guides/on_song_change) hook. |
