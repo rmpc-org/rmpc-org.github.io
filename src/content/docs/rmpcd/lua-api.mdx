@@ -64,6 +64,63 @@ They are available on global scope by accessing the `mpd` table.
             ],
         },
         {
+            cells: ["`get_queue`", "Get all songs in the current queue"],
+            parameters: [],
+            returns: [
+                { type: "`Song[] | nil`", description: "The queued songs, empty if the queue is empty" },
+                { type: "`string | nil`", description: "Error message if any" },
+            ],
+        },
+        {
+            cells: ["`list_playlists`", "List the stored playlists"],
+            parameters: [],
+            returns: [
+                {
+                    type: "`{ name: string, last_modified: string }[] | nil`",
+                    description: "The stored playlists",
+                },
+                { type: "`string | nil`", description: "Error message if any" },
+            ],
+        },
+        {
+            cells: ["`list_playlist`", "List the song URIs of a playlist"],
+            parameters: [
+                {
+                    name: "`name`",
+                    type: "string",
+                    description: "Stored playlist name, or URI of a playlist file in the music directory",
+                },
+            ],
+            returns: [
+                { type: "`string[] | nil`", description: "Song URIs, relative to the music directory" },
+                { type: "`string | nil`", description: "Error message if any" },
+            ],
+        },
+        {
+            cells: ["`save_queue_as_playlist`", "Save the current queue as a stored playlist"],
+            parameters: [
+                { name: "`name`", type: "string", description: "Stored playlist name" },
+                {
+                    name: "`mode`",
+                    type: '`"create"`, `"append"`, `"replace"` or `nil`',
+                    description:
+                        "Defaults to `create`",
+                },
+            ],
+            returns: [
+                { type: "`boolean`", description: "Whether the call was successful" },
+                { type: "`string | nil`", description: "Error message if any" },
+            ],
+        },
+        {
+            cells: ["`delete_playlist`", "Delete a stored playlist"],
+            parameters: [{ name: "`name`", type: "string", description: "Stored playlist name" }],
+            returns: [
+                { type: "`boolean`", description: "Whether the call was successful" },
+                { type: "`string | nil`", description: "Error message if any" },
+            ],
+        },
+        {
             cells: ["`set_song_sticker`", "Set a song sticker"],
             parameters: [
                 { name: "`uri`", type: "string", description: "Song URI" },
@@ -407,6 +464,17 @@ Filesystem API. These are available on global scope by accessing the `fs` table.
             parameters: [{ name: "`path`", type: "string", description: "Directory path" }],
             returns: [
                 { type: "`boolean`", description: "Whether the directory was deleted" },
+                { type: "`string | nil`", description: "Error message if any" },
+            ],
+        },
+        {
+            cells: ["`list_dir`", "List the entries of a directory, not recursive"],
+            parameters: [{ name: "`path`", type: "string", description: "Directory path" }],
+            returns: [
+                {
+                    type: "`string[] | nil`",
+                    description: "Names of the files and directories inside the directory",
+                },
                 { type: "`string | nil`", description: "Error message if any" },
             ],
         },
