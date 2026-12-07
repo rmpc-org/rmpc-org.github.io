@@ -26,3 +26,6 @@ rmpc/
 
 # cloned rmpcd-plugins repo
 rmpcd-plugins/
+
+# generated from rmpcd's Lua type definitions by scripts/gen-lua-api.mjs
+src/content/docs/rmpcd/lua-api.mdx

@@ -3,11 +3,12 @@
     "type": "module",
     "version": "0.0.1",
     "scripts": {
-        "dev": "./scripts/pull && astro dev",
-        "start": "./scripts/pull && astro dev",
-        "check": "./scripts/pull && astro check",
-        "build": "./scripts/pull && astro check && astro build",
+        "dev": "./scripts/pull && npm run gen && astro dev",
+        "start": "./scripts/pull && npm run gen && astro dev",
+        "check": "./scripts/pull && npm run gen && astro check",
+        "build": "./scripts/pull && npm run gen && astro check && astro build",
         "preview": "astro preview",
+        "gen": "node scripts/gen-lua-api.mjs",
         "astro": "astro"
     },
     "dependencies": {
