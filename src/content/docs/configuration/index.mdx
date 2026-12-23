@@ -513,3 +513,10 @@ B being equal to playlist A + B + the change you made.
 
 I do not take any responsibility for any unwanted changes to the playlist.
 :::
+
+### stop_on_missing_song
+
+<ConfigValue name="stop_on_missing_song" type="bool" />
+
+Stop at the first song that no longer exists when adding multiple songs to the queue, instead of skipping it.
+Playlists added from the Directories pane or with `rmpc load` always skip missing songs. Defaults to false.
